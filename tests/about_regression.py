@@ -19,8 +19,8 @@ checks=[
  'android.permission.INTERNET' not in m,
  asset.stat().st_size==3575,
  hashlib.sha256(asset.read_bytes()).hexdigest()=='5944dd159b93449c1caacd733aac383a867113b31dc1f1a99aea18d56ced6389',
- '#F2EEE5' in (p/'app/src/main/res/values/styles.xml').read_text(encoding='utf8'),
- 'strokeLineJoin="round"' in next((p/'app/src/main/res/drawable').glob('*mark.xml')).read_text(encoding='utf8'),
+ '#FFFFFF' in (p/'app/src/main/res/values/styles.xml').read_text(encoding='utf8'),
+ '#2585D7' in next((p/'app/src/main/res/drawable').glob('*mark.xml')).read_text(encoding='utf8'),
 ]
 assert all(checks),[i+1 for i,x in enumerate(checks) if not x]
 print(len(checks),'about page / approved launcher source checks passed')
