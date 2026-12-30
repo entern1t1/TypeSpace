@@ -3,9 +3,15 @@
 给 Xperia XZ1 做的离线中文输入法。只做 26 键，把安装包和运行占用控制在较小的范围。
 
 - Android 8.0+
-- [下载 1.0.3 APK](https://github.com/entern1t1/TypeSpace/releases/tag/v1.0.3)
+- [下载 1.0.4 APK](https://github.com/entern1t1/TypeSpace/releases/tag/v1.0.4)
 - APK 约 4.4 MiB，无联网权限
 - 使用雾凇拼音（Rime Ice）开源词库精选，GPL-3.0
+
+## 新图标与关于页（1.0.4）
+
+新原创 A 圆润几何图标；关于页显示开发者 GitHub 头像、作者主页、项目、版本更新与使用许可。点击链接在系统浏览器打开，不增加联网权限。
+
+<img src="docs/v104-about.png" width="280" alt="关于页面（实际模拟器）" />
 
 ## 界面
 
@@ -68,7 +74,7 @@ Android 11 测试环境实拍，使用字间输入法。
 
 ## 更新记录
 
-完整更新说明与测试范围见 [CHANGELOG.md](CHANGELOG.md) 和 [发布页](https://github.com/entern1t1/TypeSpace/releases/tag/v1.0.3)。1.0.3 安装包 4,645,714 字节，比 1.0.2 仅增加 4,096 字节。323 项逻辑/布局/词库/隐私检查通过，模拟器验证快速输入、连续删除和切换语言正常。实体设备仍需体验。
+完整更新说明与测试范围见 [CHANGELOG.md](CHANGELOG.md) 和 [发布页](https://github.com/entern1t1/TypeSpace/releases/tag/v1.0.4)。1.0.3 安装包 4,645,714 字节，比 1.0.2 仅增加 4,096 字节。323 项逻辑/布局/词库/隐私检查通过，模拟器验证快速输入、连续删除和切换语言正常。实体设备仍需体验。
 
 ## 词库和许可
 
