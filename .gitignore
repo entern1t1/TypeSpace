@@ -1,0 +1,25 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+*.apk
+*.aab
+# Secret material and user data
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+connection.xml
+*.db
+*.part
+*.log
+# Windows build artifacts
+*.exe
+bin/
+obj/
+__pycache__/

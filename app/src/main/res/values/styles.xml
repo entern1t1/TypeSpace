@@ -1,0 +1,1 @@
+<resources><string name="subtype_zh">简体中文·拼音 / English</string><style name="AppTheme" parent="android:style/Theme.Material.NoActionBar"><item name="android:fontFamily">sans</item><item name="android:colorAccent">#96B4FF</item><item name="android:windowLightStatusBar">false</item></style><color name="paper">#EEECE5</color></resources>
