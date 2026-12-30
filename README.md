@@ -1,37 +1,54 @@
-# 字间 · TypeSpace
+# 字间
 
-完全离线的轻量 26 键中文拼音输入法，支持雾凇拼音精选词库、英语、符号、候选联想及本地学习。
+给 Xperia XZ1 做的离线中文输入法。只做 26 键，把安装包和运行占用控制在较小的范围。
 
-## 下载与安装
+- Android 8.0+
+- [下载 1.0.1 APK](https://github.com/entern1t1/TypeSpace/releases/tag/v1.0.1)
+- APK 约 4.4 MiB，无联网权限
+- 使用雾凇拼音（Rime Ice）开源词库精选，GPL-3.0
 
-从本仓库的 [Releases](../../releases) 下载 APK。这是面向旧设备的测试构建，并非应用商店正式发布；实际兼容性可能因系统版本而异。
+## 界面
 
-Android 8.0+；安装后在系统设置启用输入法。GPL-3.0，含上游字词库与构建脚本。
+Android 11 测试环境实拍，使用字间输入法。
 
-## 隐私与安全
+| 拼音候选 | 符号键盘 |
+| --- | --- |
+| <img src="docs/pinyin.png" width="280" alt="拼音候选" /> | <img src="docs/symbols.png" width="280" alt="符号键盘" /> |
 
-发布内容不含个人云盘账号、密码、签名私钥、个人书籍或音乐。联网功能仅在你提供账户后使用你的云库。请仅访问有权访问的内容。
+**输入法设置**
 
-## 许可证
+<img src="docs/settings.png" width="280" alt="输入法设置" />
 
-GPL-3.0；原始词库、上游许可证及可重建词库的脚本均随源码提供。
+## 功能
 
----
+- 26 键全拼、简拼、前缀候选、简单长句切分、候选词展开、下一词联想和本地词频学习。
+- 中英文切换、英文大小写、长按数字、连续退格、空格选首候选、按输入框类型显示搜索/发送/完成键。
+- 多页符号：中文标点、英文标点、数字、数学符号、货币、箭头和常见表情。
+- 编辑工具：左右移动光标、剪贴板读取当前文本、全选/复制/剪切/粘贴；不保存剪贴板历史。
+- 跟随系统/浅色/深色、三种键盘高度、振动开关、联想和学习开关。
+- 密码输入框不做联想、学习或读取剪贴板。
+- 1.0.1 修复候选栏高度随拼音输入变化导致的跳动。
 
-# 字间输入法 / TypeSpace 1.0.1
+## 安装
 
-A lightweight native Android 8+ offline 26-key Chinese pinyin IME for XZ1. It includes full pinyin, abbreviation candidates, simple sentence segmentation, next-word suggestions, local learned candidate frequency, English, number/symbol pages, explicit clipboard/edit commands, key repeat, height/theme/vibration options. It has no internet or storage permission and does not collect keystrokes from other applications. Password fields are ASCII/symbol only, with no prediction, learning or clipboard reading. Users explicitly enable the Android input method and select it through the OS.
+1. 下载并安装 APK，打开字间。
+2. 点击「启用输入法」，在 Android 系统输入法设置中开启字间。
+3. 返回字间，点击「切换输入法」，选中它。
+4. 在测试输入框输入 `nihao`，点击首选词或空格上屏。
 
-## Lexicon
+词库不需要联网；首次使用会从安装包解出 SQLite 词库到应用数据目录。清除本地词频不会删除内置词库。
 
-Selected Simplified Chinese rows from [iDvel/rime-ice](https://github.com/iDvel/rime-ice) `cn_dicts/8105.dict.yaml` and `cn_dicts/base.dict.yaml`, retrieved from the official repository; 98,761 rows including complete selected character readings and 90,000 most frequent base entries. The original source YAMLs, upstream GPL-3.0 and credits are included. build_dict.py selects/deduplicates entries and creates the indexed read-only SQLite DB, with a handful of original app-name phrases. No bundled third-party keyboard engine, native library or proprietary dictionary. This source distribution and app are GPL-3.0; see LICENSE and bundled DICT-CREDITS.txt/DICT-LICENSE.txt. The stock system Chinese font renders candidates; there is no bundled font.
+## 词库和许可
 
-Original dictionary SHA256:
-- 8105.dict.yaml: 1f9a42b91dea6982baee2551981780271aeffd78876662b9c9f324e56b37b120
-- base.dict.yaml: 1de30492140ebe050d221f29af612f8ec3c1e8045487c8777c89c131c8e715cb
+词库来源：[iDvel/rime-ice](https://github.com/iDvel/rime-ice)。
+包含 8105 字表与约 90,000 条高频基础词精选，合计 98,761 条词条（同字不同拼音算不同条目）。没有集成完整 Rime 引擎，因此功能和覆盖范围不同于完整雾凇拼音方案。
 
-## Build
-Run `python3 build_dict.py` before Gradle app:assembleDebug (Android SDK 35, AGP 8.7.3). Alternatively use Android SDK build-tools 34.0.0 aapt2 compile/link with asset directory, ECJ 3.38.0 Java8, d8 API26, zipalign, apksigner. Do not include a signing key in source; reuse the same private keystore for upgrades. The read-only SQLite database is generated from the included source YAML and script, not included as a duplicate binary in this archive. OfflineTest uses the dictionary exported to TSV; it verifies common real candidates, abbreviations, compound sentence generation, partial pinyin, local learning isolation and duplicate candidates. Real keyboard interaction and device-specific latency require Android-device testing.
+本项目以 GPL-3.0 发布，原始词库、授权与对应源码在 `dict-src/` 和本仓库，字典生成脚本为 `build_dict.py`。第三方词库著作权归相应作者。
 
-## 1.0.1
-Keep the 18dp composition strip reserved when idle, typing, choosing candidates, predicting and deleting. Its text is single-line; empty state uses INVISIBLE rather than GONE. Candidate updates no longer change ordinary Chinese keyboard height. Explicit mode changes or manual candidate expansion still may change height.
+## 构建
+
+先执行 `python3 build_dict.py` 生成 SQLite 字库，然后使用 Android SDK 35 与 Gradle 运行 `gradle :app:assembleDebug`。不附私人签名密钥；发布 APK 与自行编译的 APK 签名可能不同。
+
+`tests/` 中有候选词回归检查和键盘布局高度检查。欢迎在 Issues 提供实际手机上的输入问题和复现词。
+
+词库来源、原始 YAML 校验值和重建方式另见 [词库说明](docs/LEXICON.md)。
