@@ -1,6 +1,6 @@
 # 字间
 
-给 Xperia XZ1 做的离线中文输入法。只做 26 键，把安装包和运行占用控制在较小的范围。
+字间是一款为 Sony Xperia XZ1 等老款 Android 手机和小屏设备制作的离线中文输入法。以 XZ1 的屏幕尺寸和日常性能为重点适配目标，只做 26 键，把安装包和运行占用控制在较小的范围。
 
 - Android 8.0+
 - [下载 1.0.5 APK](https://github.com/entern1t1/TypeSpace/releases/tag/v1.0.5)
