@@ -1,14 +1,14 @@
 """Static safeguards for fixed-bound local-preedit IME."""
 from pathlib import Path
 import re
-src=(Path(__file__).resolve().parents[1]/'app/src/main/java/com/xz1/typespace/TypeIme.java').read_text()
+src=(Path(__file__).resolve().parents[1]/'app/src/main/java/com/xz1/typespace/TypeIme.java').read_text(encoding='utf8')
 guards=[
  'COMPOSING_HEIGHT_DP=18,CANDIDATE_HEIGHT_DP=42' in src,
  'addView(composingLabel,-1,dp(COMPOSING_HEIGHT_DP))' in src,
  'composingLabel.setSingleLine(true)' in src,
  'raw.length()>0?View.VISIBLE:View.INVISIBLE' in src,
- 'root.addView(candidateBox,-1,dp(COMPOSING_HEIGHT_DP)+dp(CANDIDATE_HEIGHT_DP))' in src,
- 'candidateBox.setVisibility(View.VISIBLE)' in src,
+ 'root.addView(candidateArea,-1,dp(COMPOSING_HEIGHT_DP)+dp(CANDIDATE_HEIGHT_DP))' in src,
+ 'candidateBox.setVisibility(show?View.INVISIBLE:View.VISIBLE)' in src,
  'candidateBox.setVisibility(visible?View.VISIBLE:View.GONE)' not in src,
  'root.addView(keyBody,-1,bodyHeight)' in src,
  'keyBody.addView(expandedScroll,new FrameLayout.LayoutParams(-1,-1))' in src,
