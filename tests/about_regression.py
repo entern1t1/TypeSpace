@@ -16,7 +16,7 @@ checks=[
  'PROJECT+"/blob/main/LICENSE"' in s,
  'R.drawable.author_avatar' in s,
  'GPL-3.0' in s,
- 'android.permission.INTERNET' not in m,
+ 'android.permission.INTERNET' in m and 'android:usesCleartextTraffic="false"' in m,
  asset.stat().st_size==3575,
  hashlib.sha256(asset.read_bytes()).hexdigest()=='5944dd159b93449c1caacd733aac383a867113b31dc1f1a99aea18d56ced6389',
  '#FFFFFF' in (p/'app/src/main/res/values/styles.xml').read_text(encoding='utf8'),

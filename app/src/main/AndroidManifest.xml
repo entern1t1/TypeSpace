@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.xz1.typespace">
+ <uses-permission android:name="android.permission.INTERNET"/>
  <application android:label="字间输入法" android:icon="@mipmap/type_icon" android:roundIcon="@mipmap/type_icon" android:theme="@style/AppTheme" android:allowBackup="false" android:usesCleartextTraffic="false">
   <activity android:name=".SettingsActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
   <service android:name=".TypeIme" android:label="字间输入法" android:permission="android.permission.BIND_INPUT_METHOD" android:exported="true"><intent-filter><action android:name="android.view.InputMethod"/></intent-filter><meta-data android:name="android.view.im" android:resource="@xml/input_method"/></service>
