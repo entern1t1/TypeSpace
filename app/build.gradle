@@ -1,2 +1,2 @@
 plugins { id 'com.android.application' }
-android { namespace 'com.xz1.typespace'; compileSdk 35; defaultConfig { applicationId 'com.xz1.typespace'; minSdk 26; targetSdk 34; versionCode 9; versionName '1.0.8' }; compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 } }
+android { namespace 'com.xz1.typespace'; compileSdk 35; defaultConfig { applicationId 'com.xz1.typespace.next'; minSdk 26; targetSdk 34; versionCode 10; versionName '1.0.9' }; compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 } }
